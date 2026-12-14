@@ -1,6 +1,39 @@
-SYSTEM Architecture 
+```mermaid
+flowchart LR
+    A["Core / Left Module"]
 
+    subgraph TopGroup[" "]
+        direction TB
+        B["Top Right Module"]
+    end
 
-<img width="188" height="150" alt="download" src="https://github.com/user-attachments/assets/be415aac-c20d-4ee8-baa7-a30d2fff1648" />
+    subgraph BottomGroup[" "]
+        direction TB
+        C["Bottom Right Module"]
+    end
 
-<svg font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;" font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(13, 13, 13)" viewBox="0 0 350 280" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><marker id="sigarr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#84919f"/></marker></defs><rect x="10" y="19" width="94" height="242" rx="6" fill="#64748b" fill-opacity=".1" stroke="#84919f"/><text x="57" y="131" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">RISC-V</text><text x="57" y="147" font-size="12" text-anchor="middle" fill="currentColor">CPU Core</text><rect x="265" y="19" width="78" height="91" rx="5" fill="#3b82f6" fill-opacity=".12" stroke="#3b82f6"/><text x="304" y="60" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">I-Cache</text><rect x="265" y="127" width="78" height="134" rx="5" fill="#16a34a" fill-opacity=".12" stroke="#16a34a"/><text x="304" y="195" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">D-Cache</text><path d="M104 32 H265" stroke="#3b82f6" stroke-opacity=".8" fill="none" marker-end="url(#sigarr)"/><rect x="130" y="24" width="110" height="12" rx="2" fill="none"/><text x="185" y="29" font-size="9.5" text-anchor="middle" fill="currentColor">icache_req</text><path d="M104 50 H265" stroke="#3b82f6" stroke-opacity=".8" fill="none" marker-end="url(#sigarr)"/><rect x="130" y="42" width="110" height="12" rx="2" fill="none"/><text x="185" y="47" font-size="9.5" text-anchor="middle" fill="currentColor">icache_addr</text><path d="M104 68 H265" stroke="#3b82f6" stroke-opacity=".8" fill="none" marker-end="url(#sigarr)"/><rect x="130" y="60" width="110" height="12" rx="2" fill="none"/><text x="185" y="65" font-size="9.5" text-anchor="middle" fill="currentColor">icache_flush</text><path d="M265 86 H104" stroke="#3b82f6" stroke-opacity=".8" fill="none" marker-end="url(#sigarr)"/><rect x="130" y="78" width="110" height="12" rx="2" fill="none"/><text x="185" y="83" font-size="9.5" text-anchor="middle" fill="currentColor">icache_rdata</text><path d="M265 104 H104" stroke="#3b82f6" stroke-opacity=".8" fill="none" marker-end="url(#sigarr)"/><rect x="130" y="96" width="110" height="12" rx="2" fill="none"/><text x="185" y="101" font-size="9.5" text-anchor="middle" fill="currentColor">icache_ready</text><path d="M104 137 H265" stroke="#16a34a" stroke-opacity=".8" fill="none" marker-end="url(#sigarr)"/><rect x="130" y="129" width="110" height="12" rx="2" fill="none"/><text x="185" y="134" font-size="9.5" text-anchor="middle" fill="currentColor">dcache_req</text><path d="M104 155 H265" stroke="#16a34a" stroke-opacity=".8" fill="none" marker-end="url(#sigarr)"/><rect x="130" y="147" width="110" height="12" rx="2" fill="none"/><text x="185" y="152" font-size="9.5" text-anchor="middle" fill="currentColor">dcache_we</text><path d="M104 173 H265" stroke="#16a34a" stroke-opacity=".8" fill="none" marker-end="url(#sigarr)"/><rect x="130" y="165" width="110" height="12" rx="2" fill="none"/><text x="185" y="170" font-size="9.5" text-anchor="middle" fill="currentColor">dcache_wmask</text><path d="M104 191 H265" stroke="#16a34a" stroke-opacity=".8" fill="none" marker-end="url(#sigarr)"/><rect x="130" y="183" width="110" height="12" rx="2" fill="none"/><text x="185" y="188" font-size="9.5" text-anchor="middle" fill="currentColor">dcache_addr</text><path d="M104 209 H265" stroke="#16a34a" stroke-opacity=".8" fill="none" marker-end="url(#sigarr)"/><rect x="130" y="201" width="110" height="12" rx="2" fill="none"/><text x="185" y="206" font-size="9.5" text-anchor="middle" fill="currentColor">dcache_wdata</text><path d="M265 227 H104" stroke="#16a34a" stroke-opacity=".8" fill="none" marker-end="url(#sigarr)"/><rect x="130" y="219" width="110" height="12" rx="2" fill="none"/><text x="185" y="224" font-size="9.5" text-anchor="middle" fill="currentColor">dcache_rdata</text><path d="M265 245 H104" stroke="#16a34a" stroke-opacity=".8" fill="none" marker-end="url(#sigarr)"/><rect x="130" y="237" width="110" height="12" rx="2" fill="none"/><text x="185" y="242" font-size="9.5" text-anchor="middle" fill="currentColor">dcache_ready</text></svg>
+    %% 蓝色箭头组：3条向右，2条向左
+    A --> B
+    A --> B
+    A --> B
+    B --> A
+    B --> A
+
+    %% 绿色箭头组：5条向右，2条向左
+    A --> C
+    A --> C
+    A --> C
+    A --> C
+    A --> C
+    C --> A
+    C --> A
+
+    %% 配色样式（还原灰、蓝、绿模块及连线颜色）
+    style A fill:#eceff1,stroke:#90a4ae,stroke-width:2px,rx:10,ry:10
+    style B fill:#e3f2fd,stroke:#42a5f5,stroke-width:2px,rx:10,ry:10
+    style C fill:#e8f5e9,stroke:#66bb6a,stroke-width:2px,rx:10,ry:10
+    style TopGroup fill:none,stroke:none
+    style BottomGroup fill:none,stroke:none
+
+    linkStyle 0,1,2,3,4 stroke:#42a5f5,stroke-width:2px
+    linkStyle 5,6,7,8,9,10,11 stroke:#66bb6a,stroke-width:2px
