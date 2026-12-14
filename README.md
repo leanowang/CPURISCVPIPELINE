@@ -25,3 +25,4 @@
 |                |                         |                |
 +----------------+                         +----------------+
 ```
+For L1 I-Cache, icache_flush is used for potential wrong branch prediction.
